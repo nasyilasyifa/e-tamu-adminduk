@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Tamu | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="crest small-crest">
+                ✦
+                <small>KOTA LANGSA</small>
+            </div>
+
+            <b>e-Tamu<br>Adminduk</b>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">
+                ⌂ <span>Dashboard</span>
+            </a>
+
+            <a class="active" href="{{ url_for('data_tamu') }}">
+                ♟ <span>Data Tamu</span>
+            </a>
+
+            <a href="{{ url_for('laporan') }}">
+                ▤ <span>Laporan</span>
+            </a>
+        </nav>
+
+        <a class="logout" href="{{ url_for('logout') }}">
+            ⇥ <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="admin-main">
+
+        <header class="topbar dashboard-topbar">
+
+            <div class="dashboard-heading">
+                <div class="home-icon">♟</div>
+
+                <div>
+                    <h2>Data Tamu</h2>
+                    <p>Daftar Seluruh Data Pengunjung</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <span>Panel Administrator</span>
+                <div class="admin-avatar">A</div>
+            </div>
+
+        </header>
+
+        <!-- INFORMASI -->
+        <section class="welcome-banner new-welcome">
+
+            <div class="welcome-text">
+                <span class="welcome-label">DATA PENGUNJUNG</span>
+
+                <h2>Data Tamu e-Tamu Adminduk</h2>
+
+                <p>
+                    Halaman ini digunakan untuk melihat seluruh
+                    data kunjungan masyarakat Disdukcapil Kota Langsa.
+                    Admin dapat mencari dan menyaring data pengunjung.
+                </p>
+
+                <div class="welcome-status">
+                    <span class="status-dot"></span>
+                    Data Pengunjung Digital
+                </div>
+            </div>
+
+            <div class="welcome-house">
+                <div class="house-circle">📋</div>
+            </div>
+
+        </section>
+
+        <!-- TABEL DATA -->
+        <section class="panel">
+
+            <div class="panel-heading">
+                <h3>Daftar Data Tamu</h3>
+                <span>Total: {{ data|length }} data</span>
+            </div>
+
+            <!-- PENCARIAN -->
+            <form class="search-row" method="GET"
+                  action="{{ url_for('data_tamu') }}">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ q }}"
+                    placeholder="Cari nama atau nomor dokumen..."
+                >
+
+                <select name="jenis">
+
+                    <option value="">Semua Jenis Dokumen</option>
+
+                    {% for j in [
+                        'KTP',
+                        'Kartu Keluarga',
+                        'Akta Kelahiran',
+                        'Akta Kematian',
+                        'KIA',
+                        'SKPWNI',
+                        'Lainnya'
+                    ] %}
+
+                    <option value="{{ j }}"
+                        {% if jenis == j %}selected{% endif %}>
+                        {{ j }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="btn primary">
+                    Cari
+                </button>
+
+                <a href="{{ url_for('data_tamu') }}"
+                   class="btn">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- TABEL -->
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jenis Dokumen</th>
+                            <th>Nomor Dokumen</th>
+                            <th>Tanggal</th>
+                            <th>Keperluan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for t in data %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            <td>{{ t.nama }}</td>
+
+                            <td>{{ t.jenis_dokumen }}</td>
+
+                            <td>
+                                {{ t.nomor_dokumen or '-' }}
+                            </td>
+
+                            <td>
+                                {{ t.tanggal.strftime('%d/%m/%Y') }}
+                            </td>
+
+                            <td>
+                                {{ t.keperluan or '-' }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Data tamu belum tersedia.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

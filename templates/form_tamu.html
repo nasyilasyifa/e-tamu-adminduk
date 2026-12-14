@@ -1,0 +1,213 @@
+
+{% extends "base.html" %}
+{% block title %}Form Pengisian | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<main class="visitor-page">
+
+    <!-- HEADER -->
+    <header class="visitor-header">
+        <a href="{{ url_for('index') }}" class="visitor-brand">
+            <span class="brand-book">▤</span>
+            <span>
+                <strong>e-Tamu Adminduk</strong>
+                <small>Disdukcapil Kota Langsa</small>
+            </span>
+        </a>
+
+        <a href="{{ url_for('data_saya') }}" class="visitor-nav">
+            Data Kunjungan Saya
+        </a>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <section class="visitor-main">
+
+        <div class="visitor-card">
+
+            <!-- BAGIAN KIRI -->
+            <div class="visitor-intro">
+
+                <span class="visitor-label">
+                    E-TAMU ADMINDUK · DISDUKCAPIL KOTA LANGSA
+                </span>
+
+                <h1>Isi Data<br>Kunjungan</h1>
+
+                <p>
+                    Selamat datang di layanan buku tamu digital
+                    Disdukcapil Kota Langsa. Silakan lengkapi data
+                    kunjungan dengan benar untuk membantu proses pelayanan.
+                </p>
+
+                <div class="visitor-book">
+
+                    <svg viewBox="0 0 500 340"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Ilustrasi buku tamu dan pena">
+
+                        <ellipse cx="250" cy="310" rx="205" ry="16"
+                                 fill="#8dbde7" opacity=".35"/>
+
+                        <!-- Buku kiri -->
+                        <path d="M55 75 Q150 45 248 83 L248 278
+                                 Q150 245 55 280 Z"
+                              fill="#ffffff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <!-- Buku kanan -->
+                        <path d="M252 83 Q350 45 445 75 L445 280
+                                 Q350 245 252 278 Z"
+                              fill="#fafdff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <!-- Garis tengah -->
+                        <path d="M250 82 L250 280"
+                              stroke="#8db5da"
+                              stroke-width="6"/>
+
+                        <!-- Garis tulisan -->
+                        <g stroke="#c4dcef" stroke-width="4"
+                           stroke-linecap="round">
+                            <path d="M88 120 H210"/>
+                            <path d="M88 153 H210"/>
+                            <path d="M88 186 H210"/>
+                            <path d="M88 219 H210"/>
+
+                            <path d="M290 120 H410"/>
+                            <path d="M290 153 H410"/>
+                            <path d="M290 186 H410"/>
+                            <path d="M290 219 H410"/>
+                        </g>
+
+                        <!-- Tanda centang -->
+                        <g fill="none" stroke="#167bd0"
+                           stroke-width="6"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                            <path d="M300 112 l9 9 l17 -20"/>
+                            <path d="M300 145 l9 9 l17 -20"/>
+                            <path d="M300 178 l9 9 l17 -20"/>
+                        </g>
+
+                        <!-- Pena -->
+                        <g transform="translate(390 22) rotate(27)">
+                            <rect x="0" y="0" width="18" height="125"
+                                  rx="7" fill="#147bd1"/>
+                            <rect x="0" y="12" width="18" height="13"
+                                  fill="#8ed2f2"/>
+                            <path d="M0 125 L9 151 L18 125 Z"
+                                  fill="#174b7c"/>
+                        </g>
+
+                        <!-- Label -->
+                        <rect x="165" y="270" width="170" height="38"
+                              rx="18" fill="#167bd0"/>
+
+                        <text x="250" y="295"
+                              text-anchor="middle"
+                              font-size="16"
+                              font-weight="bold"
+                              fill="#ffffff">
+                            BUKU TAMU
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <div class="visitor-caption">
+                    <span>✓</span>
+                    Pencatatan kunjungan mudah dan tertata
+                </div>
+
+            </div>
+
+            <!-- BAGIAN KANAN: FORM ASLI -->
+            <div class="visitor-form-area">
+
+                <div class="visitor-form-heading">
+                    <span>FORMULIR PENGUNJUNG</span>
+                    <h2>Silakan Isi Data Kunjungan</h2>
+                    <p>Pastikan data yang dimasukkan sudah benar.</p>
+                </div>
+
+                <form method="post" class="visitor-form">
+
+                    <label for="nama">Nama Lengkap <b>*</b></label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+
+                    <label for="jenis_dokumen">Dokumen yang Diambil <b>*</b></label>
+                    <select id="jenis_dokumen" name="jenis_dokumen" required>
+                        <option value="">Pilih jenis dokumen</option>
+                        <option>KTP</option>
+                        <option>Kartu Keluarga</option>
+                        <option>Akta Kelahiran</option>
+                        <option>Akta Kematian</option>
+                        <option>KIA</option>
+                        <option>SKPWNI</option>
+                        <option>Lainnya</option>
+                    </select>
+
+                    <label for="nomor_dokumen">Nomor Dokumen</label>
+                    <input
+                        type="text"
+                        id="nomor_dokumen"
+                        name="nomor_dokumen"
+                        placeholder="Masukkan nomor dokumen (opsional)"
+                    >
+
+                    <label for="keperluan">Keperluan Kunjungan</label>
+                    <textarea
+                        id="keperluan"
+                        name="keperluan"
+                        placeholder="Tuliskan keperluan kunjungan Anda..."
+                        rows="4"
+                    ></textarea>
+
+                    <button class="visitor-submit" type="submit">
+                        ➜ &nbsp; Kirim Data Kunjungan
+                    </button>
+
+                    <a href="{{ url_for('data_saya') }}"
+                       class="visitor-back">
+                        ← Kembali ke Data Kunjungan Saya
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="visitor-footer">
+        <div class="footer-brand">
+            <span>▤</span>
+            <strong>e-Tamu Adminduk</strong>
+        </div>
+
+        <div class="footer-description">
+            Aplikasi Pelayanan Buku Tamu Digital Disdukcapil Kota Langsa
+        </div>
+
+        <div class="footer-copyright">
+            © 2026 Disdukcapil Kota Langsa
+        </div>
+    </footer>
+
+</main>
+
+{% endblock %}

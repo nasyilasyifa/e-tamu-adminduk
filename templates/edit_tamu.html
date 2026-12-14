@@ -1,0 +1,507 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Data Tamu | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-desktop-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background:
+            radial-gradient(circle at 10% 20%, #d4eaff, transparent 30%),
+            radial-gradient(circle at 90% 80%, #c8e4ff, transparent 30%),
+            #eaf4ff;
+        font-family: Arial, sans-serif;
+        color: #173e68;
+    }
+
+    .edit-header {
+        min-height: 75px;
+        background: #fff;
+        border-bottom: 1px solid #cbdff1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+    }
+
+    .edit-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #174b7c;
+        text-decoration: none;
+    }
+
+    .edit-brand-icon {
+        font-size: 32px;
+        color: #167bd0;
+    }
+
+    .edit-brand strong {
+        display: block;
+        font-size: 18px;
+    }
+
+    .edit-brand small {
+        display: block;
+        font-size: 11px;
+        color: #8195a9;
+        margin-top: 4px;
+    }
+
+    .edit-header-label {
+        font-size: 12px;
+        font-weight: bold;
+        color: #28699e;
+    }
+
+    .edit-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 5%;
+        box-sizing: border-box;
+    }
+
+    .edit-layout {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border: 1px solid #173e68;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(30, 82, 130, .13);
+    }
+
+    /* BAGIAN KIRI */
+    .edit-intro {
+        padding: 45px 40px;
+        background: linear-gradient(145deg, #f4faff, #dceeff);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .edit-tag {
+        align-self: flex-start;
+        padding: 9px 14px;
+        background: #d7ebff;
+        border: 1px solid #a7ccec;
+        border-radius: 20px;
+        color: #28699e;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: .5px;
+    }
+
+    .edit-intro h1 {
+        font-size: 39px;
+        line-height: 1.2;
+        color: #174b7c;
+        margin: 24px 0 12px;
+    }
+
+    .edit-intro p {
+        color: #657e96;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .edit-book {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .edit-book svg {
+        width: 100%;
+        display: block;
+        max-height: 260px;
+    }
+
+    .edit-note {
+        border-top: 1px solid #c5dff5;
+        padding-top: 16px;
+        margin-top: 15px;
+        color: #28699e;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* BAGIAN KANAN */
+    .edit-form-area {
+        padding: 40px 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .edit-form-tag {
+        align-self: flex-start;
+        background: #e5f2ff;
+        color: #28699e;
+        padding: 8px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .edit-form-area h2 {
+        color: #173e68;
+        font-size: 27px;
+        margin: 17px 0 8px;
+    }
+
+    .edit-subtitle {
+        color: #8494a5;
+        font-size: 13px;
+        margin-bottom: 23px;
+        line-height: 1.6;
+    }
+
+    .edit-form label {
+        display: block;
+        color: #24466b;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .edit-form input,
+    .edit-form select {
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 13px;
+        margin-bottom: 17px;
+        border: 1px solid #cbdbea;
+        border-radius: 9px;
+        outline: none;
+        background: white;
+        color: #294b68;
+        font-size: 13px;
+        box-sizing: border-box;
+        transition: .2s;
+    }
+
+    .edit-form input:focus,
+    .edit-form select:focus {
+        border-color: #2585d0;
+        box-shadow: 0 0 0 3px rgba(37, 133, 208, .12);
+    }
+
+    .edit-button-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 5px;
+    }
+
+    .edit-save {
+        border: 1px solid #174b7c;
+        border-radius: 9px;
+        padding: 13px 22px;
+        background: linear-gradient(100deg, #176cbb, #55a8e9);
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .edit-save:hover {
+        background: #155b9a;
+        transform: translateY(-1px);
+    }
+
+    .edit-cancel {
+        display: inline-block;
+        padding: 12px 17px;
+        border: 1px solid #a7ccec;
+        border-radius: 9px;
+        color: #28699e;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .edit-cancel:hover {
+        background: #edf6ff;
+    }
+
+    .edit-footer {
+        min-height: 75px;
+        background: #173e68;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 4%;
+        gap: 15px;
+        box-sizing: border-box;
+    }
+
+    .edit-footer strong {
+        font-size: 15px;
+    }
+
+    .edit-footer-description {
+        font-size: 11px;
+        color: #e0edfa;
+        text-align: center;
+    }
+
+    .edit-footer-copy {
+        font-size: 10px;
+        color: #d5e5f5;
+    }
+
+    @media(max-width: 800px) {
+        .edit-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .edit-intro {
+            padding: 30px 25px;
+        }
+
+        .edit-intro h1 {
+            font-size: 32px;
+        }
+
+        .edit-book svg {
+            max-height: 200px;
+        }
+
+        .edit-form-area {
+            padding: 30px 25px;
+        }
+
+        .edit-footer {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="edit-desktop-page">
+
+    <!-- HEADER -->
+    <header class="edit-header">
+
+        <a href="{{ url_for('data_tamu') }}" class="edit-brand">
+            <span class="edit-brand-icon">▤</span>
+            <span>
+                <strong>e-Tamu Adminduk</strong>
+                <small>Disdukcapil Kota Langsa</small>
+            </span>
+        </a>
+
+        <div class="edit-header-label">
+            PENGELOLAAN DATA TAMU
+        </div>
+
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="edit-main">
+
+        <section class="edit-layout">
+
+            <!-- ILUSTRASI KIRI -->
+            <div class="edit-intro">
+
+                <span class="edit-tag">
+                    SISTEM INFORMASI BUKU TAMU DIGITAL
+                </span>
+
+                <h1>Perbarui Data<br>Kunjungan</h1>
+
+                <p>
+                    Pastikan informasi kunjungan yang diperbarui
+                    sudah benar agar data buku tamu tetap
+                    tersimpan dengan baik.
+                </p>
+
+                <div class="edit-book">
+
+                    <svg viewBox="0 0 500 320"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <ellipse cx="250" cy="295" rx="190" ry="14"
+                                 fill="#8dbde7" opacity=".35"/>
+
+                        <path d="M65 75 Q155 45 248 83 L248 265
+                                 Q155 235 65 270 Z"
+                              fill="#ffffff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <path d="M252 83 Q345 45 435 75 L435 270
+                                 Q345 235 252 265 Z"
+                              fill="#fafdff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <path d="M250 82 L250 268"
+                              stroke="#8db5da"
+                              stroke-width="6"/>
+
+                        <g stroke="#c4dcef" stroke-width="4"
+                           stroke-linecap="round">
+                            <path d="M95 115 H210"/>
+                            <path d="M95 145 H210"/>
+                            <path d="M95 175 H210"/>
+                            <path d="M95 205 H210"/>
+                            <path d="M290 115 H405"/>
+                            <path d="M290 145 H405"/>
+                            <path d="M290 175 H405"/>
+                            <path d="M290 205 H405"/>
+                        </g>
+
+                        <g fill="none" stroke="#167bd0"
+                           stroke-width="6"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                            <path d="M300 108 l9 9 l17 -20"/>
+                            <path d="M300 138 l9 9 l17 -20"/>
+                            <path d="M300 168 l9 9 l17 -20"/>
+                        </g>
+
+                        <g transform="translate(390 20) rotate(27)">
+                            <rect x="0" y="0" width="17" height="115"
+                                  rx="6" fill="#147bd1"/>
+                            <rect x="0" y="12" width="17" height="12"
+                                  fill="#8ed2f2"/>
+                            <path d="M0 115 L8.5 140 L17 115 Z"
+                                  fill="#174b7c"/>
+                        </g>
+
+                        <rect x="165" y="255" width="170" height="38"
+                              rx="18" fill="#167bd0"/>
+
+                        <text x="250" y="280"
+                              text-anchor="middle"
+                              font-size="16"
+                              font-weight="bold"
+                              fill="#ffffff">
+                            DATA KUNJUNGAN
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <div class="edit-note">
+                    ✓ Pengelolaan Data Kunjungan e-Tamu
+                </div>
+
+            </div>
+
+            <!-- FORM EDIT -->
+            <div class="edit-form-area">
+
+                <span class="edit-form-tag">
+                    FORMULIR ADMIN
+                </span>
+
+                <h2>Edit Data Kunjungan</h2>
+
+                <p class="edit-subtitle">
+                    Silakan ubah informasi kunjungan yang ingin diperbarui.
+                </p>
+
+                <form method="post" class="edit-form">
+
+                    <label for="nama">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        value="{{ tamu.nama }}"
+                        required
+                    >
+
+                    <label for="jenis_dokumen">Jenis Dokumen</label>
+                    <select
+                        id="jenis_dokumen"
+                        name="jenis_dokumen"
+                        required
+                    >
+                        {% for j in ['KTP','Kartu Keluarga','Akta Kelahiran','Akta Kematian','KIA','SKPWNI','Lainnya'] %}
+                        <option {% if tamu.jenis_dokumen==j %}selected{% endif %}>
+                            {{ j }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="nomor_dokumen">Nomor Dokumen</label>
+                    <input
+                        type="text"
+                        id="nomor_dokumen"
+                        name="nomor_dokumen"
+                        value="{{ tamu.nomor_dokumen or '' }}"
+                    >
+
+                    <label for="tanggal">Tanggal</label>
+                    <input
+                        type="date"
+                        id="tanggal"
+                        name="tanggal"
+                        value="{{ tamu.tanggal.isoformat() }}"
+                        required
+                    >
+
+                    <label for="keperluan">Keperluan</label>
+                    <input
+                        type="text"
+                        id="keperluan"
+                        name="keperluan"
+                        value="{{ tamu.keperluan or '' }}"
+                    >
+
+                    <div class="edit-button-row">
+
+                        <a class="edit-cancel"
+                           href="{{ url_for('data_tamu') }}">
+                            ← Kembali
+                        </a>
+
+                        <button class="edit-save" type="submit">
+                            ▣ Simpan Perubahan
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="edit-footer">
+
+        <strong>▤ &nbsp; e-Tamu Adminduk</strong>
+
+        <div class="edit-footer-description">
+            Aplikasi Pelayanan Buku Tamu Digital Disdukcapil Kota Langsa
+        </div>
+
+        <div class="edit-footer-copy">
+            © 2026 Disdukcapil Kota Langsa
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

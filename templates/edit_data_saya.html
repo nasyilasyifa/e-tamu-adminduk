@@ -1,0 +1,261 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Data Saya | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-page {
+        min-height: 85vh;
+        padding: 45px 18px;
+        background:
+            radial-gradient(circle at top left, rgba(57,116,173,0.13), transparent 35%),
+            linear-gradient(135deg, #f4f8fd, #eaf2fc);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .edit-container {
+        max-width: 650px;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.97);
+        border: 1px solid rgba(255,255,255,0.9);
+        border-radius: 22px;
+        padding: 32px;
+        box-shadow: 0 12px 35px rgba(23,62,104,0.12);
+    }
+
+    .edit-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #e7edf5;
+    }
+
+    .edit-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 17px;
+        background: linear-gradient(135deg, #173e68, #3974ad, #70a9dc);
+        color: white;
+        font-size: 27px;
+        box-shadow: 0 7px 16px rgba(57,116,173,0.25);
+    }
+
+    .edit-header h2 {
+        color: #173e68;
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0 0 6px;
+    }
+
+    .edit-header p {
+        color: #718096;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .edit-info {
+        background: #f0f6fd;
+        border-left: 4px solid #3974ad;
+        padding: 13px 15px;
+        border-radius: 9px;
+        color: #426487;
+        font-size: 13px;
+        margin-bottom: 23px;
+    }
+
+    .edit-container label {
+        display: block;
+        margin: 17px 0 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #173e68;
+    }
+
+    .edit-container input,
+    .edit-container select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #d5dfeb;
+        border-radius: 10px;
+        box-sizing: border-box;
+        font-size: 14px;
+        color: #34465b;
+        background: #fbfdff;
+        transition: 0.25s;
+    }
+
+    .edit-container input:focus,
+    .edit-container select:focus {
+        outline: none;
+        border-color: #3974ad;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(57,116,173,0.12);
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #e7edf5;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #173e68, #3974ad, #5595ce);
+        color: white;
+        border: none;
+        padding: 13px 23px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 5px 13px rgba(57,116,173,0.23);
+        transition: 0.25s;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(57,116,173,0.3);
+    }
+
+    .btn-back {
+        display: inline-block;
+        color: #3974ad;
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-back:hover {
+        background: #edf4fc;
+        color: #173e68;
+    }
+
+    @media (max-width: 600px) {
+        .edit-page {
+            padding: 25px 12px;
+        }
+
+        .edit-container {
+            padding: 22px 18px;
+            border-radius: 17px;
+        }
+
+        .edit-header h2 {
+            font-size: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn-save,
+        .btn-back {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="edit-page">
+
+    <div class="edit-container">
+
+        <div class="edit-header">
+            <div class="edit-icon">✎</div>
+
+            <div>
+                <h2>Edit Data Kunjungan</h2>
+                <p>e-Tamu Adminduk | Disdukcapil Kota Langsa</p>
+            </div>
+        </div>
+
+        <div class="edit-info">
+            <strong>Informasi:</strong>
+            Silakan periksa dan perbarui data kunjungan sebelum menyimpan perubahan.
+        </div>
+
+        <form method="POST">
+
+            <label for="nama">Nama Lengkap</label>
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                value="{{ tamu.nama }}"
+                required
+            >
+
+            <label for="jenis_dokumen">Jenis Dokumen</label>
+            <select
+                id="jenis_dokumen"
+                name="jenis_dokumen"
+                required
+            >
+                {% for j in ['KTP','Kartu Keluarga','Akta Kelahiran','Akta Kematian','KIA','SKPWNI','Lainnya'] %}
+                <option
+                    value="{{ j }}"
+                    {% if tamu.jenis_dokumen == j %}selected{% endif %}
+                >
+                    {{ j }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="nomor_dokumen">Nomor Dokumen</label>
+            <input
+                type="text"
+                id="nomor_dokumen"
+                name="nomor_dokumen"
+                value="{{ tamu.nomor_dokumen or '' }}"
+            >
+
+            <label for="tanggal">Tanggal</label>
+            <input
+                type="date"
+                id="tanggal"
+                name="tanggal"
+                value="{{ tamu.tanggal.strftime('%Y-%m-%d') if tamu.tanggal else '' }}"
+                required
+            >
+
+            <label for="keperluan">Keperluan</label>
+            <input
+                type="text"
+                id="keperluan"
+                name="keperluan"
+                value="{{ tamu.keperluan or '' }}"
+            >
+
+            <div class="form-actions">
+
+                <button class="btn-save" type="submit">
+                    ✓ Simpan Perubahan
+                </button>
+
+                <a class="btn-back" href="{{ url_for('data_saya') }}">
+                    ← Kembali
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,225 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Saya | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<style>
+    .data-container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .data-container h2 {
+        color: #173e68;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .data-container p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .data-link {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #3974ad;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin: 12px 5px 12px 0;
+        transition: 0.2s;
+    }
+
+    .data-link:hover {
+        background: #285982;
+        color: white;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        min-width: 750px;
+    }
+
+    .data-table th {
+        background: #e8f2ff;
+        color: #173e68;
+        font-weight: bold;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .data-table tbody tr:hover {
+        background: #f7faff;
+    }
+
+    .aksi-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .aksi-container form {
+        margin: 0;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        transition: 0.2s;
+    }
+
+    .btn-edit {
+        background: #3974ad;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #285982;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        cursor: pointer;
+    }
+
+    .btn-delete:hover {
+        background: #b52a37;
+    }
+
+    .kosong {
+        padding: 25px;
+        color: #777;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        .data-container {
+            margin: 15px 10px;
+            padding: 15px;
+        }
+
+        .data-container h2 {
+            font-size: 21px;
+        }
+    }
+</style>
+
+<div class="data-container">
+
+    <h2>Data Kunjungan Saya</h2>
+
+    <p>
+        Halo, {{ session.get('masyarakat_username') }}!
+    </p>
+
+    <p>
+        Berikut adalah data kunjungan yang kamu miliki.
+        Kamu bisa mengedit atau menghapus data milikmu sendiri.
+    </p>
+
+    <a class="data-link" href="{{ url_for('isi_data') }}">
+        + Isi Data Tamu
+    </a>
+
+    <a class="data-link" href="{{ url_for('logout_masyarakat') }}">
+        Logout
+    </a>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Dokumen</th>
+                    <th>Nomor</th>
+                    <th>Tanggal</th>
+                    <th>Keperluan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for t in data %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ t.nama }}</td>
+                    <td>{{ t.jenis_dokumen }}</td>
+                    <td>{{ t.nomor_dokumen or '-' }}</td>
+
+                    <td>
+                        {{ t.tanggal.strftime('%d/%m/%Y') if t.tanggal else '-' }}
+                    </td>
+
+                    <td>{{ t.keperluan or '-' }}</td>
+
+                    <td>
+                        <div class="aksi-container">
+
+                            <a
+                                class="btn-edit"
+                                href="{{ url_for('edit_data_saya', id=t.id) }}"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('hapus_data_saya', id=t.id) }}"
+                                onsubmit="return confirm('Yakin ingin menghapus data ini?');"
+                            >
+                                <button class="btn-delete" type="submit">
+                                    Hapus
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="kosong">
+                        Belum ada data kunjungan.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

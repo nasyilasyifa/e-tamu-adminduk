@@ -1,0 +1,556 @@
+
+{% extends "base.html" %}
+{% block title %}Login Admin | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-login-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background:
+            radial-gradient(circle at 10% 20%, #d4eaff, transparent 30%),
+            radial-gradient(circle at 90% 80%, #c8e4ff, transparent 30%),
+            #eaf4ff;
+        font-family: Arial, sans-serif;
+        color: #173e68;
+    }
+
+    /* HEADER */
+    .admin-login-header {
+        min-height: 75px;
+        background: white;
+        border-bottom: 1px solid #cbdff1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+    }
+
+    .admin-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #174b7c;
+    }
+
+    .admin-brand-icon {
+        font-size: 35px;
+        color: #167bd0;
+    }
+
+    .admin-brand strong {
+        display: block;
+        font-size: 18px;
+    }
+
+    .admin-brand small {
+        display: block;
+        font-size: 11px;
+        color: #8195a9;
+        margin-top: 4px;
+    }
+
+    .admin-header-label {
+        font-size: 13px;
+        font-weight: bold;
+        color: #28699e;
+    }
+
+    /* KONTEN */
+    .admin-login-main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 5%;
+        box-sizing: border-box;
+    }
+
+    .admin-login-card {
+        width: 100%;
+        max-width: 1050px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border: 1px solid #173e68;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(30, 82, 130, .13);
+    }
+
+    /* SISI KIRI */
+    .admin-login-intro {
+        padding: 45px 40px;
+        background: linear-gradient(145deg, #f4faff, #dceeff);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .admin-login-tag {
+        align-self: flex-start;
+        padding: 9px 14px;
+        background: #d7ebff;
+        border: 1px solid #a7ccec;
+        border-radius: 20px;
+        color: #28699e;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: .5px;
+    }
+
+    .admin-login-intro h1 {
+        font-size: 42px;
+        line-height: 1.15;
+        color: #174b7c;
+        margin: 24px 0 12px;
+    }
+
+    .admin-login-intro p {
+        color: #657e96;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .admin-illustration {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .admin-illustration svg {
+        width: 100%;
+        display: block;
+        max-height: 270px;
+    }
+
+    .admin-intro-note {
+        border-top: 1px solid #c5dff5;
+        padding-top: 16px;
+        margin-top: 15px;
+        color: #28699e;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* SISI KANAN */
+    .admin-login-form-area {
+        padding: 45px 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .admin-form-tag {
+        display: inline-block;
+        align-self: flex-start;
+        background: #e5f2ff;
+        color: #28699e;
+        padding: 8px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .admin-login-form-area h2 {
+        color: #173e68;
+        font-size: 27px;
+        margin: 17px 0 8px;
+    }
+
+    .admin-form-subtitle {
+        color: #8494a5;
+        font-size: 13px;
+        margin-bottom: 27px;
+        line-height: 1.6;
+    }
+
+    .admin-login-form label {
+        display: block;
+        color: #24466b;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 9px;
+    }
+
+    .admin-input-wrap {
+        display: flex;
+        align-items: center;
+        border: 1px solid #cbdbea;
+        border-radius: 9px;
+        padding: 0 13px;
+        margin-bottom: 21px;
+        min-height: 48px;
+        background: white;
+        transition: .2s;
+    }
+
+    .admin-input-wrap:focus-within {
+        border-color: #2585d0;
+        box-shadow: 0 0 0 3px rgba(37, 133, 208, .12);
+    }
+
+    .admin-input-icon {
+        color: #167bd0;
+        font-size: 17px;
+        margin-right: 12px;
+    }
+
+    .admin-input-wrap input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #294b68;
+        font-size: 14px;
+        padding: 13px 0;
+        min-width: 0;
+    }
+
+    .admin-input-wrap input::placeholder {
+        color: #9aaaba;
+    }
+
+    .admin-eye {
+        border: none;
+        background: transparent;
+        color: #167bd0;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    .admin-login-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 24px;
+        font-size: 12px;
+    }
+
+    .admin-remember {
+        display: flex !important;
+        align-items: center;
+        gap: 7px;
+        margin: 0 !important;
+        font-weight: normal !important;
+        color: #526b82 !important;
+    }
+
+    .admin-remember input {
+        accent-color: #167bd0;
+        width: 14px;
+        height: 14px;
+    }
+
+    .admin-login-hint {
+        color: #899aab;
+        font-size: 11px;
+    }
+
+    .admin-submit {
+        width: 100%;
+        min-height: 49px;
+        border: 1px solid #174b7c;
+        border-radius: 9px;
+        background: linear-gradient(100deg, #176cbb, #55a8e9);
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .admin-submit:hover {
+        background: #155b9a;
+        transform: translateY(-1px);
+    }
+
+    .admin-login-copyright {
+        text-align: center;
+        color: #94a5b5;
+        font-size: 11px;
+        margin-top: 24px;
+    }
+
+    /* FOOTER */
+    .admin-login-footer {
+        min-height: 75px;
+        background: #173e68;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 4%;
+        gap: 15px;
+        box-sizing: border-box;
+    }
+
+    .admin-footer-brand {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .admin-footer-description {
+        font-size: 11px;
+        color: #e0edfa;
+        text-align: center;
+    }
+
+    .admin-footer-copy {
+        font-size: 10px;
+        color: #d5e5f5;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 800px) {
+        .admin-login-card {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-login-intro {
+            padding: 30px 25px;
+        }
+
+        .admin-login-intro h1 {
+            font-size: 34px;
+        }
+
+        .admin-illustration svg {
+            max-height: 210px;
+        }
+
+        .admin-login-form-area {
+            padding: 30px 25px;
+        }
+
+        .admin-login-footer {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="admin-login-page">
+
+    <!-- HEADER -->
+    <header class="admin-login-header">
+
+        <a href="{{ url_for('index') }}" class="admin-brand">
+            <span class="admin-brand-icon">▤</span>
+            <span>
+                <strong>e-Tamu Adminduk</strong>
+                <small>Disdukcapil Kota Langsa</small>
+            </span>
+        </a>
+
+        <div class="admin-header-label">
+            PANEL LOGIN ADMIN
+        </div>
+
+    </header>
+
+    <!-- KONTEN LOGIN -->
+    <main class="admin-login-main">
+
+        <section class="admin-login-card">
+
+            <!-- BAGIAN KIRI -->
+            <div class="admin-login-intro">
+
+                <span class="admin-login-tag">
+                    SISTEM INFORMASI BUKU TAMU DIGITAL
+                </span>
+
+                <h1>Selamat<br>Datang Admin!</h1>
+
+                <p>
+                    Silakan masuk ke panel administrator e-Tamu Adminduk
+                    untuk mengelola data kunjungan dan pelayanan
+                    Disdukcapil Kota Langsa.
+                </p>
+
+                <div class="admin-illustration">
+
+                    <svg viewBox="0 0 500 320"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <ellipse cx="250" cy="295" rx="190" ry="14"
+                                 fill="#8dbde7" opacity=".35"/>
+
+                        <!-- Buku kiri -->
+                        <path d="M65 75 Q155 45 248 83 L248 265
+                                 Q155 235 65 270 Z"
+                              fill="#ffffff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <!-- Buku kanan -->
+                        <path d="M252 83 Q345 45 435 75 L435 270
+                                 Q345 235 252 265 Z"
+                              fill="#fafdff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <path d="M250 82 L250 268"
+                              stroke="#8db5da"
+                              stroke-width="6"/>
+
+                        <!-- Garis buku -->
+                        <g stroke="#c4dcef" stroke-width="4"
+                           stroke-linecap="round">
+                            <path d="M95 115 H210"/>
+                            <path d="M95 145 H210"/>
+                            <path d="M95 175 H210"/>
+                            <path d="M95 205 H210"/>
+                            <path d="M290 115 H405"/>
+                            <path d="M290 145 H405"/>
+                            <path d="M290 175 H405"/>
+                            <path d="M290 205 H405"/>
+                        </g>
+
+                        <!-- Centang -->
+                        <g fill="none" stroke="#167bd0"
+                           stroke-width="6"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                            <path d="M300 108 l9 9 l17 -20"/>
+                            <path d="M300 138 l9 9 l17 -20"/>
+                            <path d="M300 168 l9 9 l17 -20"/>
+                        </g>
+
+                        <!-- Pena -->
+                        <g transform="translate(390 20) rotate(27)">
+                            <rect x="0" y="0" width="17" height="115"
+                                  rx="6" fill="#147bd1"/>
+                            <rect x="0" y="12" width="17" height="12"
+                                  fill="#8ed2f2"/>
+                            <path d="M0 115 L8.5 140 L17 115 Z"
+                                  fill="#174b7c"/>
+                        </g>
+
+                        <!-- Label -->
+                        <rect x="165" y="255" width="170" height="38"
+                              rx="18" fill="#167bd0"/>
+
+                        <text x="250" y="280"
+                              text-anchor="middle"
+                              font-size="16"
+                              font-weight="bold"
+                              fill="#ffffff">
+                            ADMIN PANEL
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <div class="admin-intro-note">
+                    ✓ Sistem Pengelolaan Buku Tamu Digital
+                </div>
+
+            </div>
+
+            <!-- FORM LOGIN ASLI -->
+            <div class="admin-login-form-area">
+
+                <span class="admin-form-tag">AREA ADMINISTRATOR</span>
+
+                <h2>Login Admin</h2>
+
+                <p class="admin-form-subtitle">
+                    Masukkan username dan password untuk melanjutkan.
+                </p>
+
+                <form method="post" class="admin-login-form">
+
+                    <label>Username</label>
+
+                    <div class="admin-input-wrap">
+                        <span class="admin-input-icon">●</span>
+
+                        <input
+                            name="username"
+                            placeholder="Masukkan username"
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+
+                    <label>Password</label>
+
+                    <div class="admin-input-wrap">
+                        <span class="admin-input-icon">▣</span>
+
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            required
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="admin-eye"
+                            onclick="togglePassword()"
+                        >
+                            ◉
+                        </button>
+                    </div>
+
+                    <div class="admin-login-options">
+
+                        <label class="admin-remember">
+                            <input type="checkbox">
+                            Ingat Saya
+                        </label>
+
+                        <span class="admin-login-hint">
+                            Admin e-Tamu
+                        </span>
+
+                    </div>
+
+                    <button class="admin-submit" type="submit">
+                        ↪ &nbsp; Masuk ke Dashboard
+                    </button>
+
+                </form>
+
+                <p class="admin-login-copyright">
+                    © 2025 Disdukcapil Kota Langsa
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="admin-login-footer">
+
+        <div class="admin-footer-brand">
+            ▤ &nbsp; e-Tamu Adminduk
+        </div>
+
+        <div class="admin-footer-description">
+            Aplikasi Pelayanan Buku Tamu Digital Disdukcapil Kota Langsa
+        </div>
+
+        <div class="admin-footer-copy">
+            © 2025 Disdukcapil Kota Langsa
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

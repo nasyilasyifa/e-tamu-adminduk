@@ -1,0 +1,241 @@
+
+{% extends "base.html" %}
+
+{% block title %}Laporan | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="crest small-crest">
+        ✦
+        <small>KOTA LANGSA</small>
+      </div>
+      <b>e-Tamu<br>Adminduk</b>
+    </div>
+
+    <nav>
+      <a href="{{ url_for('dashboard') }}">
+        ⌂ <span>Dashboard</span>
+      </a>
+
+      <a href="{{ url_for('data_tamu') }}">
+        ♟ <span>Data Tamu</span>
+      </a>
+
+      <a class="active" href="{{ url_for('laporan') }}">
+        ▤ <span>Laporan</span>
+      </a>
+    </nav>
+
+    <a class="logout" href="{{ url_for('logout') }}">
+      ⇥ <span>Logout</span>
+    </a>
+  </aside>
+
+  <main class="admin-main">
+
+    <header class="topbar">
+      <strong>▤ Laporan Pengunjung</strong>
+      <span>Panel Admin　●</span>
+    </header>
+
+    <section class="panel report-panel">
+
+      <div class="report-heading">
+        <h2>Laporan Data Pengunjung</h2>
+        <p>Rekapitulasi kunjungan berdasarkan periode tanggal.</p>
+      </div>
+
+      <form class="date-filter" method="GET">
+
+        <label>
+          Dari tanggal
+          <input
+            type="date"
+            name="mulai"
+            value="{{ mulai }}"
+          >
+        </label>
+
+        <label>
+          Sampai tanggal
+          <input
+            type="date"
+            name="akhir"
+            value="{{ akhir }}"
+          >
+        </label>
+
+        <button type="submit" class="btn primary">
+          Tampilkan
+        </button>
+
+        <a href="{{ url_for('laporan') }}" class="btn">
+          Reset
+        </a>
+
+      </form>
+
+      <div class="report-total">
+        <div>
+          <span>Total Pengunjung pada Periode Ini</span>
+          <small>
+            Jumlah seluruh kunjungan berdasarkan tanggal yang dipilih
+          </small>
+        </div>
+
+        <strong>{{ total }}</strong>
+      </div>
+
+      <div class="charts-grid">
+
+        <div class="chart-section">
+          <h3>Grafik Berdasarkan Jenis Dokumen</h3>
+
+          <div class="chart-container">
+            <canvas id="reportChart"></canvas>
+          </div>
+
+          {% if not labels %}
+          <p class="empty-chart">
+            Belum ada data untuk ditampilkan.
+          </p>
+          {% endif %}
+        </div>
+
+        <div class="summary-section">
+          <h3>Ringkasan Jenis Dokumen</h3>
+
+          {% if labels %}
+            <div class="document-list">
+              {% for item in labels %}
+              <div class="document-item">
+                <span>{{ item }}</span>
+                <strong>
+                  {{ values[loop.index0] }} Pengunjung
+                </strong>
+              </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p>Belum ada kunjungan pada periode ini.</p>
+          {% endif %}
+
+          <div class="chart-note">
+            Jumlah pengunjung:
+            <strong>{{ total }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="report-detail">
+        <h3>Rincian Pengunjung</h3>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Dokumen</th>
+                <th>Tanggal</th>
+                <th>Keperluan</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for t in rows %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ t.nama }}</td>
+                <td>{{ t.jenis_dokumen }}</td>
+                <td>
+                  {{ t.tanggal.strftime('%d/%m/%Y') }}
+                </td>
+                <td>{{ t.keperluan or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="5" class="empty">
+                  Tidak ada data pada periode ini.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const canvas = document.getElementById("reportChart");
+
+  if (!canvas) return;
+
+  const labels = {{ labels|tojson }};
+  const values = {{ values|tojson }};
+
+  if (labels.length === 0) return;
+
+  new Chart(canvas, {
+    type: "doughnut",
+
+    data: {
+      labels: labels,
+
+      datasets: [{
+        label: "Jumlah Pengunjung",
+        data: values,
+
+        backgroundColor: [
+          "#0875df",
+          "#45b69c",
+          "#f0b84b",
+          "#9275c7",
+          "#ed7895",
+          "#63a6bd"
+        ],
+
+        borderWidth: 3,
+        borderColor: "#ffffff",
+        hoverOffset: 8
+      }]
+    },
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          position: "bottom",
+
+          labels: {
+            padding: 18,
+            usePointStyle: true,
+
+            font: {
+              family: "Poppins",
+              size: 11
+            }
+          }
+        }
+      }
+    }
+  });
+
+});
+</script>
+
+{% endblock %}

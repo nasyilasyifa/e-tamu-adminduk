@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+{% block title %}Beranda | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<main class="welcome-page">
+
+    <section class="welcome-content">
+
+        <div class="welcome-left">
+
+            <div class="welcome-label">
+                SISTEM INFORMASI BUKU TAMU DIGITAL
+            </div>
+
+            <h1>
+                Selamat Datang di
+                <span>e-Tamu Adminduk</span>
+            </h1>
+
+            <p class="welcome-description">
+                Dinas Kependudukan dan Pencatatan Sipil Kota Langsa.
+                Silakan gunakan layanan buku tamu digital untuk
+                melakukan pencatatan kunjungan dengan mudah dan praktis.
+            </p>
+
+            <div class="welcome-actions">
+
+                <a href="{{ url_for('login_masyarakat') }}"
+                   class="welcome-btn welcome-primary">
+                    <span>♟</span>
+                    Isi Data Tamu
+                    <b>›</b>
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="welcome-btn welcome-secondary">
+                    <span>◆</span>
+                    Login Admin
+                    <b>›</b>
+                </a>
+
+            </div>
+
+            <div class="welcome-footer">
+                <span></span>
+                Pelayanan Administrasi Kependudukan Kota Langsa
+            </div>
+
+        </div>
+
+        <div class="welcome-right">
+
+            <div class="guestbook-card">
+
+                <div class="guestbook-top">
+                    <div>
+                        <small>BUKU TAMU DIGITAL</small>
+                        <h2>e-Tamu</h2>
+                    </div>
+                    <div class="guestbook-icon">✎</div>
+                </div>
+
+                <svg viewBox="0 0 520 350"
+                     class="guestbook-illustration"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- Bayangan -->
+                    <ellipse cx="260" cy="318" rx="205" ry="15"
+                             fill="#174d83" opacity=".12"/>
+
+                    <!-- Halaman kiri -->
+                    <path d="M65 65 Q160 42 258 76 L258 292
+                             Q160 260 65 286 Z"
+                          fill="#ffffff"
+                          stroke="#c6d9e9"
+                          stroke-width="4"/>
+
+                    <!-- Halaman kanan -->
+                    <path d="M262 76 Q360 42 455 65 L455 286
+                             Q360 260 262 292 Z"
+                          fill="#f8fbff"
+                          stroke="#c6d9e9"
+                          stroke-width="4"/>
+
+                    <!-- Garis tengah buku -->
+                    <path d="M260 76 L260 292"
+                          stroke="#a8c4dc"
+                          stroke-width="5"/>
+
+                    <!-- Garis tulisan kiri -->
+                    <g stroke="#c3d9e9" stroke-width="3"
+                       stroke-linecap="round">
+                        <path d="M95 115 H220"/>
+                        <path d="M95 145 H220"/>
+                        <path d="M95 175 H220"/>
+                        <path d="M95 205 H220"/>
+                        <path d="M95 235 H195"/>
+                    </g>
+
+                    <!-- Garis tulisan kanan -->
+                    <g stroke="#c3d9e9" stroke-width="3"
+                       stroke-linecap="round">
+                        <path d="M300 115 H425"/>
+                        <path d="M300 145 H425"/>
+                        <path d="M300 175 H425"/>
+                        <path d="M300 205 H425"/>
+                        <path d="M300 235 H400"/>
+                    </g>
+
+                    <!-- Tanda centang -->
+                    <g fill="none" stroke="#1684d5"
+                       stroke-width="5" stroke-linecap="round"
+                       stroke-linejoin="round">
+                        <path d="M310 110 l7 7 l13 -15"/>
+                        <path d="M310 140 l7 7 l13 -15"/>
+                        <path d="M310 170 l7 7 l13 -15"/>
+                    </g>
+
+                    <!-- Pena -->
+                    <g transform="translate(390 35) rotate(35)">
+                        <rect x="0" y="0" width="15" height="115"
+                              rx="5" fill="#147bd1"/>
+                        <path d="M0 115 L7.5 137 L15 115 Z"
+                              fill="#315b83"/>
+                        <rect x="0" y="12" width="15" height="12"
+                              fill="#8ed2f2"/>
+                    </g>
+
+                    <!-- Label buku -->
+                    <rect x="180" y="275" width="160" height="30"
+                          rx="15" fill="#167bd0"/>
+                    <text x="260" y="295"
+                          text-anchor="middle"
+                          font-size="13"
+                          font-weight="bold"
+                          fill="#ffffff">
+                        BUKU TAMU
+                    </text>
+
+                </svg>
+
+                <div class="guestbook-bottom">
+                    <span>●</span>
+                    Pencatatan kunjungan lebih mudah dan tertata
+                </div>
+
+            </div>
+
+            <div class="welcome-note">
+                <strong>DISDUKCAPIL KOTA LANGSA</strong>
+                <span>Pelayanan ramah, cepat, dan tertib</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

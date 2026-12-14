@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Konfirmasi Hapus | e-Tamu Adminduk{% endblock %}
+{% block content %}
+<main class="phone-page confirm-page">
+  <div class="confirm-card">
+    <div class="trash-art">▤</div><h1>Hapus Data Ini?</h1>
+    <p>Data tamu <b>{{ tamu.nama }}</b> akan dihapus secara permanen, ya?</p>
+    <div class="button-row">
+      <a class="btn outline" href="{{ url_for('data_tamu') }}">Batal</a>
+      <form method="post" action="{{ url_for('hapus_tamu', id=tamu.id) }}"><button class="btn danger" type="submit">▤ Hapus</button></form>
+    </div>
+  </div>
+</main>
+{% endblock %}

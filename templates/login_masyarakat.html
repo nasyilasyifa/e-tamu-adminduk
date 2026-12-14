@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Masyarakat | e-Tamu Adminduk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #edf5fc;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            text-align: center;
+        }
+
+        .logo {
+            color: #07539b;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .people-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #e1f1ff;
+            color: #0875df;
+            border: 3px solid #c5e1ff;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+        }
+
+        h2 {
+            color: #123d70;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin: 16px 0 8px;
+            color: #294968;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d4e0ed;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #f5f8fc;
+        }
+
+        input:focus {
+            outline: 2px solid #1682dc;
+            border-color: #1682dc;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 10px;
+            background: #0875d1;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0759a5;
+        }
+
+        .error {
+            padding: 11px;
+            background: #ffe8e8;
+            color: #b42318;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            line-height: 2.2;
+        }
+
+        a {
+            color: #0875d1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">e-Tamu Adminduk</div>
+
+        <div class="subtitle">
+            Disdukcapil Kota Langsa
+        </div>
+
+        <div class="people-icon">
+            👤
+        </div>
+
+        <h2>Login Masyarakat</h2>
+
+        <p class="description">
+            Silakan masuk untuk mengisi data kunjungan.
+        </p>
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Masukkan username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit">
+                Login Sekarang
+            </button>
+
+        </form>
+
+        <div class="links">
+
+            Belum punya akun?
+            <a href="{{ url_for('daftar_masyarakat') }}">
+                Daftar di sini
+            </a>
+
+            <br>
+
+            <a href="{{ url_for('index') }}">
+                Kembali ke halaman utama
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

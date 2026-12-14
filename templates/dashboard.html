@@ -1,0 +1,427 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+{% if role == "admin" %}
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="side-brand">
+            <div class="crest small-crest">✦<small>KOTA LANGSA</small></div>
+            <b>e-Tamu<br>Adminduk</b>
+        </div>
+
+        <nav>
+            <a class="active" href="{{ url_for('dashboard') }}">⌂ <span>Dashboard</span></a>
+            <a href="{{ url_for('data_tamu') }}">♟ <span>Data Tamu</span></a>
+            <a href="{{ url_for('laporan') }}">▤ <span>Laporan</span></a>
+        </nav>
+
+        <a class="logout" href="{{ url_for('logout') }}">⇥ <span>Logout</span></a>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="topbar dashboard-topbar">
+            <div class="dashboard-heading">
+                <div class="home-icon">⌂</div>
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Halaman Utama Administrator</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <span>Selamat Bekerja, Admin</span>
+                <div class="admin-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome-banner new-welcome">
+            <div class="welcome-text">
+                <span class="welcome-label">SELAMAT DATANG</span>
+                <h2>Halo, Admin! 👋</h2>
+                <p>
+                    Senang melihat Anda kembali.
+                    Kelola dan pantau aktivitas kunjungan masyarakat
+                    melalui e-Tamu Adminduk Disdukcapil Kota Langsa.
+                </p>
+                <div class="welcome-status">
+                    <span class="status-dot"></span>
+                    Sistem Pengelolaan Tamu Digital
+                </div>
+            </div>
+
+            <div class="welcome-house">
+                <div class="house-circle">🏠</div>
+            </div>
+        </section>
+
+        <!-- STATISTIK ADMIN TETAP ADA -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">♟</div>
+                <small>Total Pengunjung</small>
+                <strong>{{ total }}</strong>
+                <em>Seluruh data pengunjung</em>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">◷</div>
+                <small>Hari Ini</small>
+                <strong>{{ today_count }}</strong>
+                <em>Pengunjung hari ini</em>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">▦</div>
+                <small>Bulan Ini</small>
+                <strong>{{ month_count }}</strong>
+                <em>Pengunjung bulan ini</em>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">♙</div>
+                <small>Tahun Ini</small>
+                <strong>{{ year_count }}</strong>
+                <em>Pengunjung tahun ini</em>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Pengunjung Terbaru</h3>
+                <a href="{{ url_for('data_tamu') }}">Lihat Semua →</a>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Jenis Pelayanan</th>
+                            <th>Keperluan</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for t in latest %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ t.nama }}</td>
+                            <td>{{ t.jenis_dokumen }}</td>
+                            <td>{{ t.keperluan or '-' }}</td>
+                            <td>{{ t.tanggal.strftime('%d/%m/%Y') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Belum ada data pengunjung.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+
+            <div class="panel">
+                <h3>Grafik Pengunjung</h3>
+                <div class="dashboard-chart-container">
+                    <canvas id="visitorChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Data Berdasarkan Jenis Dokumen</h3>
+                <div class="dashboard-donut-container">
+                    <canvas id="documentChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+{% else %}
+
+<!-- DASHBOARD MASYARAKAT -->
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="crest small-crest">✦<small>KOTA LANGSA</small></div>
+            <b>e-Tamu<br>Adminduk</b>
+        </div>
+
+        <nav>
+            <a class="active" href="{{ url_for('dashboard') }}">
+                ⌂ <span>Dashboard Saya</span>
+            </a>
+
+            <a href="{{ url_for('isi_data') }}">
+                + <span>Isi Data Tamu</span>
+            </a>
+
+            <a href="{{ url_for('data_saya') }}">
+                ♟ <span>Data Saya</span>
+            </a>
+        </nav>
+
+        <a class="logout" href="{{ url_for('logout_masyarakat') }}">
+            ⇥ <span>Logout</span>
+        </a>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="topbar dashboard-topbar">
+            <div class="dashboard-heading">
+                <div class="home-icon">⌂</div>
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Halaman Utama Pengguna</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <span>Selamat Datang, {{ username }}</span>
+                <div class="admin-avatar">
+                    {{ username[0]|upper }}
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner new-welcome">
+            <div class="welcome-text">
+                <span class="welcome-label">SELAMAT DATANG</span>
+
+                <h2>Halo, {{ username }}! 👋</h2>
+
+                <p>
+                    Selamat datang di dashboard e-Tamu Adminduk.
+                    Di sini kamu dapat mengelola data kunjungan
+                    milikmu sendiri, melihat data, mengedit,
+                    dan menghapus data kunjungan.
+                </p>
+
+                <div class="welcome-status">
+                    <span class="status-dot"></span>
+                    Dashboard Pengelolaan Data Pribadi
+                </div>
+            </div>
+
+            <div class="welcome-house">
+                <div class="house-circle">🏠</div>
+            </div>
+        </section>
+
+        <!-- BAGIAN STATISTIK MASYARAKAT SUDAH DIHAPUS -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <h3>Kelola Data Kunjungan Saya</h3>
+            </div>
+
+            <p>
+                Tambahkan data kunjungan atau periksa data yang
+                sudah kamu simpan.
+            </p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+
+                <a href="{{ url_for('isi_data') }}"
+                   style="display:inline-block; padding:12px 20px; background:#0875df; color:white; border-radius:10px; text-decoration:none;">
+                    + Isi Data Tamu
+                </a>
+
+                <a href="{{ url_for('data_saya') }}"
+                   style="display:inline-block; padding:12px 20px; background:#e8f3ff; color:#0875df; border-radius:10px; text-decoration:none;">
+                    Lihat Semua Data Saya →
+                </a>
+
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <h3>Data Kunjungan Terbaru Saya</h3>
+
+                <a href="{{ url_for('data_saya') }}">
+                    Lihat Semua →
+                </a>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Jenis Pelayanan</th>
+                            <th>Keperluan</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for t in latest %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ t.nama }}</td>
+                            <td>{{ t.jenis_dokumen }}</td>
+                            <td>{{ t.keperluan or '-' }}</td>
+                            <td>{{ t.tanggal.strftime('%d/%m/%Y') }}</td>
+
+                            <td style="white-space:nowrap;">
+
+                                <a href="{{ url_for('edit_data_saya', id=t.id) }}"
+                                   style="display:inline-block; padding:7px 10px; background:#e8f3ff; color:#0875df; border-radius:7px; text-decoration:none;">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('hapus_data_saya', id=t.id) }}"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+
+                                    <button type="submit"
+                                            style="padding:7px 10px; background:#ffe8e8; color:#d93636; border:0; border-radius:7px; cursor:pointer;">
+                                        Hapus
+                                    </button>
+
+                                </form>
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Kamu belum memiliki data kunjungan.
+                                Silakan klik Isi Data Tamu untuk menambahkan data.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{% if role == "admin" %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const visitorCanvas = document.getElementById("visitorChart");
+
+    if (visitorCanvas) {
+        new Chart(visitorCanvas, {
+            type: "line",
+            data: {
+                labels: {{ visitor_labels|tojson }},
+                datasets: [{
+                    label: "Jumlah Pengunjung",
+                    data: {{ visitor_values|tojson }},
+                    borderColor: "#0875df",
+                    backgroundColor: "rgba(8,117,223,0.13)",
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: "#0875df",
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const documentCanvas = document.getElementById("documentChart");
+
+    const documentLabels = {{ labels|tojson }};
+    const documentValues = {{ values|tojson }};
+
+    if (documentCanvas && documentLabels.length > 0) {
+        new Chart(documentCanvas, {
+            type: "doughnut",
+            data: {
+                labels: documentLabels,
+                datasets: [{
+                    label: "Jumlah Pengunjung",
+                    data: documentValues,
+                    backgroundColor: [
+                        "#1685df",
+                        "#45b8a0",
+                        "#f5b744",
+                        "#9c78df",
+                        "#ed7191",
+                        "#63a6bd"
+                    ],
+                    borderWidth: 3,
+                    borderColor: "#ffffff",
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                },
+                cutout: "65%"
+            }
+        });
+    }
+
+});
+</script>
+
+{% endif %}
+
+{% endblock %}

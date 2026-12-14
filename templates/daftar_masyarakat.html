@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Masyarakat | e-Tamu Adminduk</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #edf5fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        h2 {
+            color: #07539b;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #718096;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+            color: #294968;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d4e0ed;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            background: #0875d1;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #0875d1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 25px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Daftar Akun Masyarakat</h2>
+        <p>e-Tamu Adminduk Kota Langsa</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Buat username"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Minimal 8 karakter"
+                   minlength="8"
+                   required>
+
+            <button type="submit">Daftar Akun</button>
+        </form>
+
+        <div class="links">
+            Sudah punya akun?
+            <a href="{{ url_for('login_masyarakat') }}">Login</a>
+        </div>
+    </div>
+</body>
+</html>

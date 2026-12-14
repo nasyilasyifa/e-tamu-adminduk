@@ -1,0 +1,560 @@
+
+{% extends "base.html" %}
+
+{% block title %}Isi Data Kunjungan | e-Tamu Adminduk{% endblock %}
+
+{% block content %}
+
+<style>
+    .etamu-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #eaf4ff;
+        font-family: Arial, sans-serif;
+        color: #173e68;
+    }
+
+    /* HEADER */
+    .etamu-header {
+        min-height: 72px;
+        background: white;
+        border-bottom: 1px solid #cbdff1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+    }
+
+    .etamu-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #174b7c;
+        text-decoration: none;
+    }
+
+    .etamu-brand-icon {
+        font-size: 35px;
+        color: #167bd0;
+    }
+
+    .etamu-brand strong {
+        display: block;
+        font-size: 18px;
+    }
+
+    .etamu-brand small {
+        display: block;
+        color: #8295a8;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .etamu-header-link {
+        color: #174b7c;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    /* BAGIAN UTAMA */
+    .etamu-main {
+        flex: 1;
+        padding: 45px 5%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background:
+            radial-gradient(circle at 10% 20%, #d2e9ff, transparent 30%),
+            radial-gradient(circle at 90% 80%, #c5e3ff, transparent 30%),
+            #eaf4ff;
+    }
+
+    .etamu-card {
+        width: 100%;
+        max-width: 1160px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border: 1px solid #173e68;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(30, 82, 130, .13);
+    }
+
+    /* BAGIAN KIRI */
+    .etamu-intro {
+        padding: 40px;
+        background: linear-gradient(145deg, #f5faff, #e2f1ff);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .etamu-tag {
+        align-self: flex-start;
+        padding: 9px 14px;
+        border-radius: 20px;
+        background: #d7ebff;
+        border: 1px solid #a7ccec;
+        color: #28699e;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: .5px;
+    }
+
+    .etamu-intro h1 {
+        font-size: 43px;
+        line-height: 1.12;
+        color: #174b7c;
+        margin: 23px 0 15px;
+    }
+
+    .etamu-intro p {
+        color: #647d94;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .etamu-book {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .etamu-book svg {
+        display: block;
+        width: 100%;
+        max-height: 280px;
+    }
+
+    .etamu-caption {
+        border-top: 1px solid #c5dff5;
+        padding-top: 15px;
+        margin-top: 12px;
+        color: #28699e;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* BAGIAN FORM */
+    .etamu-form-area {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #fff;
+    }
+
+    .etamu-form-tag {
+        display: inline-block;
+        color: #28699e;
+        background: #e5f2ff;
+        border-radius: 20px;
+        padding: 8px 13px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .etamu-form-area h2 {
+        font-size: 25px;
+        color: #173e68;
+        margin: 15px 0 8px;
+    }
+
+    .etamu-subtitle {
+        color: #8494a5;
+        font-size: 13px;
+        margin-bottom: 24px;
+        line-height: 1.6;
+    }
+
+    .etamu-alert {
+        background: #edf5ff;
+        color: #285f94;
+        padding: 12px;
+        border-radius: 9px;
+        border: 1px solid #c8e0f7;
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .etamu-group {
+        margin-bottom: 17px;
+    }
+
+    .etamu-group label {
+        display: block;
+        color: #24466b;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .etamu-required {
+        color: #df5365;
+    }
+
+    .etamu-group input,
+    .etamu-group select,
+    .etamu-group textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid #cbdbea;
+        border-radius: 9px;
+        background: white;
+        color: #344f68;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        outline: none;
+        transition: .2s;
+    }
+
+    .etamu-group input,
+    .etamu-group select {
+        min-height: 44px;
+    }
+
+    .etamu-group textarea {
+        min-height: 85px;
+        resize: vertical;
+    }
+
+    .etamu-group input:focus,
+    .etamu-group select:focus,
+    .etamu-group textarea:focus {
+        border-color: #2585d0;
+        box-shadow: 0 0 0 3px rgba(37, 133, 208, .12);
+    }
+
+    .etamu-submit {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #174b7c;
+        border-radius: 9px;
+        background: linear-gradient(100deg, #176cbb, #55a8e9);
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .etamu-submit:hover {
+        background: #155b9a;
+        transform: translateY(-1px);
+    }
+
+    .etamu-back {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #28699e;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .etamu-back:hover {
+        color: #123c68;
+    }
+
+    /* FOOTER */
+    .etamu-footer {
+        min-height: 78px;
+        background: #173e68;
+        color: white;
+        padding: 15px 4%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        box-sizing: border-box;
+    }
+
+    .etamu-footer-brand {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .etamu-footer-description {
+        font-size: 11px;
+        color: #e0edfa;
+        text-align: center;
+    }
+
+    .etamu-footer-copy {
+        font-size: 10px;
+        color: #d5e5f5;
+    }
+
+    /* TAMPILAN LAYAR KECIL */
+    @media (max-width: 800px) {
+        .etamu-main {
+            padding: 25px 15px;
+        }
+
+        .etamu-card {
+            grid-template-columns: 1fr;
+        }
+
+        .etamu-intro {
+            padding: 30px 25px;
+        }
+
+        .etamu-intro h1 {
+            font-size: 34px;
+        }
+
+        .etamu-book svg {
+            max-height: 220px;
+        }
+
+        .etamu-form-area {
+            padding: 30px 25px;
+        }
+
+        .etamu-footer {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="etamu-page">
+
+    <!-- HEADER -->
+    <header class="etamu-header">
+
+        <a href="{{ url_for('index') }}" class="etamu-brand">
+            <span class="etamu-brand-icon">▤</span>
+            <span>
+                <strong>e-Tamu Adminduk</strong>
+                <small>Disdukcapil Kota Langsa</small>
+            </span>
+        </a>
+
+        <a href="{{ url_for('data_saya') }}" class="etamu-header-link">
+            Data Kunjungan Saya →
+        </a>
+
+    </header>
+
+    <!-- KONTEN -->
+    <main class="etamu-main">
+
+        <section class="etamu-card">
+
+            <!-- ILUSTRASI BUKU TAMU -->
+            <div class="etamu-intro">
+
+                <span class="etamu-tag">
+                    E-TAMU ADMINDUK · DISDUKCAPIL KOTA LANGSA
+                </span>
+
+                <h1>Isi Data<br>Kunjungan</h1>
+
+                <p>
+                    Selamat datang di layanan buku tamu digital
+                    Disdukcapil Kota Langsa. Silakan lengkapi data
+                    kunjungan dengan benar untuk membantu proses pelayanan.
+                </p>
+
+                <div class="etamu-book">
+
+                    <svg viewBox="0 0 500 340"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <ellipse cx="250" cy="310" rx="205" ry="15"
+                                 fill="#8dbde7" opacity=".35"/>
+
+                        <path d="M55 75 Q150 45 248 83 L248 278
+                                 Q150 245 55 280 Z"
+                              fill="#fff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <path d="M252 83 Q350 45 445 75 L445 280
+                                 Q350 245 252 278 Z"
+                              fill="#fafdff"
+                              stroke="#a9c9e7"
+                              stroke-width="5"/>
+
+                        <path d="M250 82 L250 280"
+                              stroke="#8db5da"
+                              stroke-width="6"/>
+
+                        <g stroke="#c4dcef" stroke-width="4"
+                           stroke-linecap="round">
+                            <path d="M88 120 H210"/>
+                            <path d="M88 153 H210"/>
+                            <path d="M88 186 H210"/>
+                            <path d="M88 219 H210"/>
+                            <path d="M290 120 H410"/>
+                            <path d="M290 153 H410"/>
+                            <path d="M290 186 H410"/>
+                            <path d="M290 219 H410"/>
+                        </g>
+
+                        <g fill="none" stroke="#167bd0"
+                           stroke-width="6"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                            <path d="M300 112 l9 9 l17 -20"/>
+                            <path d="M300 145 l9 9 l17 -20"/>
+                            <path d="M300 178 l9 9 l17 -20"/>
+                        </g>
+
+                        <g transform="translate(390 22) rotate(27)">
+                            <rect x="0" y="0" width="18" height="125"
+                                  rx="7" fill="#147bd1"/>
+                            <rect x="0" y="12" width="18" height="13"
+                                  fill="#8ed2f2"/>
+                            <path d="M0 125 L9 151 L18 125 Z"
+                                  fill="#174b7c"/>
+                        </g>
+
+                        <rect x="165" y="270" width="170" height="38"
+                              rx="18" fill="#167bd0"/>
+
+                        <text x="250" y="295"
+                              text-anchor="middle"
+                              font-size="16"
+                              font-weight="bold"
+                              fill="#fff">
+                            BUKU TAMU
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <div class="etamu-caption">
+                    ✓ Pelayanan Administrasi Kependudukan Kota Langsa
+                </div>
+
+            </div>
+
+            <!-- FORMULIR ASLI -->
+            <div class="etamu-form-area">
+
+                <span class="etamu-form-tag">FORMULIR PENGUNJUNG</span>
+
+                <h2>Silakan Isi Data Kunjungan</h2>
+
+                <p class="etamu-subtitle">
+                    Pastikan data yang dimasukkan sudah benar.
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="etamu-alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST">
+
+                    <div class="etamu-group">
+                        <label for="nama">
+                            Nama Lengkap <span class="etamu-required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            placeholder="Masukkan nama lengkap"
+                            required
+                        >
+                    </div>
+
+                    <div class="etamu-group">
+                        <label for="jenis_dokumen">
+                            Jenis Dokumen <span class="etamu-required">*</span>
+                        </label>
+
+                        <select
+                            id="jenis_dokumen"
+                            name="jenis_dokumen"
+                            required
+                        >
+                            <option value="">Pilih jenis dokumen</option>
+                            <option value="KTP">KTP</option>
+                            <option value="Kartu Keluarga">Kartu Keluarga (KK)</option>
+                            <option value="Akta Kelahiran">Akta Kelahiran</option>
+                            <option value="Akta Kematian">Akta Kematian</option>
+                            <option value="KIA">Kartu Identitas Anak (KIA)</option>
+                            <option value="SKPWNI">SKPWNI</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="etamu-group">
+                        <label for="nomor_dokumen">
+                            Nomor Dokumen
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomor_dokumen"
+                            name="nomor_dokumen"
+                            placeholder="Masukkan nomor dokumen"
+                        >
+                    </div>
+
+                    <div class="etamu-group">
+                        <label for="keperluan">
+                            Keperluan Kunjungan
+                            <span class="etamu-required">*</span>
+                        </label>
+
+                        <textarea
+                            id="keperluan"
+                            name="keperluan"
+                            placeholder="Tuliskan keperluan kunjungan Anda..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="etamu-submit">
+                        ➤ &nbsp; Kirim Data Kunjungan
+                    </button>
+
+                </form>
+
+                <a href="{{ url_for('data_saya') }}" class="etamu-back">
+                    ← Kembali ke Data Saya
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="etamu-footer">
+
+        <div class="etamu-footer-brand">
+            ▤ &nbsp; e-Tamu Adminduk
+        </div>
+
+        <div class="etamu-footer-description">
+            Aplikasi Pelayanan Buku Tamu Digital Disdukcapil Kota Langsa
+        </div>
+
+        <div class="etamu-footer-copy">
+            © 2026 Disdukcapil Kota Langsa
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}
